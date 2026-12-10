@@ -1,52 +1,331 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#F5F7FA"><meta name="description" content="해양기지 재난 대응 시뮬레이션 — 로컬 ML 및 난수 기반 사고 생성"><title>해양기지 재난 대응 | 3D 시뮬레이터</title></head>
-<body>
-<div id="app">
-  <aside class="rail">
-    <a class="brand" href="#top"><span class="brandmark" aria-hidden="true"><span class="brand-core"></span></span><span><strong>해양<span>기지</span></strong><small>DISASTER SIMULATION</small></span></a>
-    <div class="rail-group"><div class="rail-label">WORKSPACE</div>
-      <a href="#briefing" class="is-active">01 <span>사고 시나리오</span></a>
-      <a href="#visual">02 <span>3D 디지털 트윈</span></a>
-      <a href="#decision">03 <span>대응 정책 분석</span></a>
-      <a href="#benchmark">04 <span>성능 검증</span></a>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEEDU:ON | 나의 진로 설계</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="seedu-fixes.css">
+  <script src="script.js?v=20261116-evidence-clean" defer></script>
+</head>
+<body data-page="0" data-auth="out">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="logo" data-go-page="0" aria-label="SEEDU:ON 홈으로">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.5v8"/>
+            <path d="M6.6 7.2a7.5 7.5 0 1 0 10.8 0"/>
+          </svg>
+        </span>
+        <span class="logo-text">SEEDU:ON</span>
+      </button>
+      <div class="header-auth">
+        <button type="button" class="btn-header auth-out-only" data-open-login>로그인</button>
+        <span class="header-user auth-in-only"><strong id="header-username"></strong>님</span>
+        <button type="button" class="btn-header auth-in-only" data-go-page="4">내 기록</button>
+        <button type="button" class="link-button auth-in-only" id="logout-button">로그아웃</button>
+      </div>
     </div>
-    <div class="rail-divider"></div>
-    <div class="rail-label">FACILITY OVERVIEW</div>
-    <div class="rail-stat"><span>연결 건물</span><b id="buildingCount">10</b></div>
-    <div class="rail-stat"><span>기지 모듈</span><b id="roomCount">30</b></div>
-    <div class="rail-stat"><span>사고 유형</span><b id="typeCount">14</b></div>
-    <div class="rail-stat"><span>대응 자원</span><b>150 <em>UNIT</em></b></div>
-    <div class="rail-bottom"><span class="mini-led"></span> SYNTHETIC RESEARCH MODEL<br><small>교육·연구용 시뮬레이션. 실제 안전 판단 불가.</small></div>
-  </aside>
-  <main id="top" class="content">
-    <header class="topbar"><div class="breadcrumb"><span class="crumb-icon">⌂</span> Workspace <span class="crumb-sep">/</span> <b>Mission overview</b></div><div class="server" id="status"><span class="mini-led"></span> 서버 연결 확인 중</div></header>
-    <div class="headline"><div><div class="eyebrow">MARINE STATION / SIMULATION</div><h1>해양기지 <span>재난 대응 시뮬레이션</span></h1><p>사고 시나리오를 생성하고, 3D 디지털 트윈에서 대응 과정을 관찰하세요. 로컬 정책 판단과 실험 결과까지 하나의 워크스페이스에서 확인할 수 있습니다.</p></div><div class="version"><span class="version-orb">◌</span><div>RESEARCH BUILD<br><strong>10.00</strong></div></div></div>
-    <div id="error" class="error hidden" role="alert"></div>
-    <section class="steps"><div class="step current" id="step1"><b>01</b><span>시나리오 생성</span></div><span class="step-line"></span><div class="step" id="step2"><b>02</b><span>전체 사건 브리핑</span></div><span class="step-line"></span><div class="step" id="step3"><b>03</b><span>대응 시뮬레이션</span></div></section>
-    <section id="briefing" class="panel briefing">
-      <div class="section-head"><div><div class="eyebrow">01 — SCENARIO DESIGN</div><h2>재난 시나리오 브리핑</h2><p>사건의 위치·시각·강도는 자동 생성됩니다. 결과는 시작 버튼을 누르기 전까지 계산하지 않습니다.</p></div><div class="action-stack"><button id="generateBtn" class="btn btn-secondary">✦ 새로운 사건 생성</button><button id="startBtn" class="btn btn-primary" disabled>▶ 대응 시뮬레이션 시작</button></div></div>
-      <div class="brief-meta" id="briefMeta"><div><small>MISSION STATUS</small><b>시나리오 대기</b></div><div><small>EVENTS</small><b>—</b></div><div><small>TIME WINDOW</small><b>30 MIN</b></div><div><small>GENERATION</small><b>—</b></div></div>
-      <div class="event-table-wrap"><table class="event-table"><thead><tr><th>발생</th><th>사고 유형</th><th>위치</th><th>강도</th><th>지속</th></tr></thead><tbody id="eventRows"><tr><td colspan="5" class="empty">새로운 사건 생성을 누르면 전체 사고 목록이 여기에 표시됩니다.</td></tr></tbody></table></div>
-      <div class="brief-foot"><span id="scenarioHint">시나리오를 생성한 뒤 내용을 확인하세요.</span><span id="scenarioSeed">SEED —</span></div>
+  </header>
+
+  <main class="container">
+    <!-- 홈 화면 -->
+    <section id="home-page">
+      <div class="hero">
+        <p class="hero-badge">AI 진로 분석 서비스</p>
+        <h1 class="hero-title">
+          <span>가능성을 발견하고,</span>
+          <span class="accent">진로를 켜다.</span>
+        </h1>
+        <p class="hero-desc">학교생활기록부를 바탕으로 나의 역량과 어울리는 진로를 분석합니다.</p>
+        <!-- 로그아웃 상태 -->
+        <div class="auth-out-only">
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-login>로그인하기</button>
+            <button type="button" class="btn btn-secondary-dark" id="guest-start-button">비회원으로 분석 시작하기</button>
+          </div>
+          <p class="hero-hint">로그인하면 분석 결과를 저장하고 나중에 다시 볼 수 있어요.</p>
+          <button type="button" class="link-button hero-link" id="sample-result-button">예시 결과 먼저 보기</button>
+        </div>
+
+        <!-- 로그인 상태 -->
+        <div class="auth-in-only">
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-go-page="1">AI 분석 시작하기</button>
+            <button type="button" class="btn btn-secondary-dark" data-go-page="4">내 기록 보기</button>
+          </div>
+          <p class="hero-hint">이전에 저장한 분석 결과를 다시 볼 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="feature-list">
+        <article class="feature-card">
+          <p class="feature-num">01</p>
+          <h2>생기부 입력</h2>
+          <p>학년별로 학교생활기록부 내용을 입력합니다.</p>
+        </article>
+        <article class="feature-card">
+          <p class="feature-num">02</p>
+          <h2>AI 역량 분석</h2>
+          <p>5대 역량과 강점, 보완할 점을 확인합니다.</p>
+        </article>
+        <article class="feature-card">
+          <p class="feature-num">03</p>
+          <h2>맞춤 진로 설계</h2>
+          <p>어울리는 학과와 선택과목, 탐구활동을 제안받습니다.</p>
+        </article>
+      </div>
     </section>
-    <section class="kpis" aria-label="주요 상태 지표"><div class="kpi"><small>평균 위험도</small><strong id="riskMetric">—</strong><span>낮을수록 안전</span></div><div class="kpi"><small>위험 모듈</small><strong id="criticalMetric">—</strong><span>위험도 20 이상</span></div><div class="kpi"><small>전력 유지율</small><strong id="powerMetric">—</strong><span>전체 모듈 평균</span></div><div class="kpi"><small>산소 유지율</small><strong id="oxygenMetric">—</strong><span>전체 모듈 평균</span></div><div class="kpi"><small>대응 자원 잔여</small><strong id="budgetMetric">—</strong><span>초기 150 units</span></div></section>
-    <section id="visual" class="panel visual-panel"><div class="section-head"><div><div class="eyebrow">02 — DIGITAL TWIN</div><h2>해양기지 상황 관제</h2><p>10개 시설 · 30개 모듈 · 건물 클릭으로 센서 확인 · 사고 발생 시 상태 변화</p></div><div class="policy-switch" id="policySwitch" role="group" aria-label="대응 방식"><button data-policy="ml" class="selected" disabled>로컬 ML</button><button data-policy="rules" disabled>규칙 기반</button><button data-policy="none" disabled>무대응</button></div></div>
-      <div class="visual-grid"><div class="viewport"><div id="twin3d" class="twin"></div><div class="scene-markers" id="sceneMarkers" aria-hidden="true"></div><div class="scene-toolbar" role="group" aria-label="3D 카메라와 사고 표시">
-  <button type="button" id="viewIso" class="scene-tool active" title="기본 3D 시점">◈ 3D</button>
-  <button type="button" id="viewTop" class="scene-tool" title="위에서 보기">▦ 평면</button>
-  <button type="button" id="viewFront" class="scene-tool" title="정면에서 보기">▤ 정면</button>
-  <button type="button" id="focusIncident" class="scene-tool incident-focus" title="현재 또는 다음 사고 위치로 이동">◎ 사고 찾기</button>
-  <button type="button" id="toggleMarkers" class="scene-tool" aria-pressed="true" title="사고 위치 표지 표시 또는 숨김">표지 켜짐</button>
-</div><div class="view-overlay"><span><i class="dot green"></i>안전</span><span><i class="dot yellow"></i>예정/주의</span><span><i class="dot red"></i>위험</span></div><div class="incident-overlay" id="incidentOverlay" aria-live="polite">
-  <div class="incident-overlay-title"><span class="live-pip"></span><strong>사고 상황</strong><span id="incidentCount">대기 중</span></div>
-  <div id="incidentNow" class="incident-now">사고 시나리오를 생성하면 사고 예정 위치가 표시됩니다.</div>
-</div><button class="camera-btn" id="resetCamera" title="전체 기지 보기">◎ 전체 보기</button></div><div class="inspect"><div class="eyebrow">MODULE INSPECTOR</div><h3 id="roomTitle">모듈 선택</h3><p id="roomSubtitle">3D 건물을 클릭하세요.</p><div class="inspect-stats" id="roomStats"><div class="empty">센서 데이터 대기 중</div></div><div class="inspect-events" id="roomEvents"></div></div></div>
-      <div class="playback"><button id="playBtn" class="btn btn-play" disabled>▶ 재생</button><span id="timeLabel">T+00:00</span><input id="timeSlider" type="range" min="0" max="30" value="0" aria-label="시간 이동" disabled><span>T+30:00</span><select id="speedSelect" aria-label="재생 속도"><option value="850">1×</option><option value="420">2×</option><option value="200">4×</option></select></div>
+
+    <nav class="steps" aria-label="진행 단계">
+      <div class="step active"><span class="step-num">1</span><span class="step-label">생기부 입력</span></div>
+      <div class="step"><span class="step-num">2</span><span class="step-label">AI 역량 분석</span></div>
+      <div class="step"><span class="step-num">3</span><span class="step-label">맞춤 진로 설계</span></div>
+    </nav>
+
+    <!-- 첫 번째 화면 -->
+    <section id="input-page" class="panel">
+      <h1>나의 가능성을 발견해 보세요</h1>
+      <p class="panel-desc">학교생활기록부를 바탕으로 역량과 진로를 분석합니다.</p>
+
+      <fieldset class="grade-choice">
+        <legend class="field-label">현재 학년</legend>
+        <div class="grade-choice-options">
+          <label class="choice-card"><input type="radio" name="current-grade-choice" value="1" checked> 1학년</label>
+          <label class="choice-card"><input type="radio" name="current-grade-choice" value="2"> 2학년</label>
+        </div>
+      </fieldset>
+
+      <!-- 기존 JavaScript가 읽는 학년 값 (위 라디오 버튼과 연동) -->
+      <select id="current-grade" hidden aria-hidden="true" tabindex="-1">
+        <option value="1">1학년</option>
+        <option value="2">2학년</option>
+      </select>
+
+      <h2 class="field-label">학교생활기록부 입력</h2>
+
+      <div class="grade-tabs">
+        <button type="button" class="grade-tab active" data-grade="1">1학년</button>
+        <button type="button" class="grade-tab" data-grade="2">2학년</button>
+      </div>
+
+      
+      <div class="subject-input-area">
+        <h3>학교생활기록부 활동 입력</h3>
+        <p class="hint">
+          교과 세특과 창의적 체험활동 등을 구분하여 등록하세요.
+        </p>
+
+        <label for="record-category">학생부 영역 선택</label>
+        <select id="record-category">
+          <option value="subject">교과 세특</option>
+          <option value="autonomy">자율·자치활동</option>
+          <option value="club">동아리활동</option>
+          <option value="career">진로활동</option>
+          <option value="behavior">행동특성 및 종합의견</option>
+        </select>
+
+        <div id="subject-field">
+          <label for="subject-select">과목 선택</label>
+          <select id="subject-select">
+            <option value="">과목을 선택하세요</option>
+          </select>
+        </div>
+
+        <div id="activity-field" hidden>
+          <label for="activity-title">활동명 (선택)</label>
+          <input
+            type="text"
+            id="activity-title"
+            maxlength="100"
+            placeholder="예: 인공지능 탐구 동아리"
+          >
+        </div>
+
+        <label for="subject-record" id="record-content-label">
+          세부능력 및 특기사항
+        </label>
+        <textarea
+          id="subject-record"
+          placeholder="선택한 과목의 세특 내용을 입력하세요."
+        ></textarea>
+
+        <p id="character-count">0자 입력</p>
+
+        <button type="button" id="add-subject-button" class="btn btn-secondary">
+          + 기록 등록하기
+        </button>
+
+        <h3>등록된 학생부 기록</h3>
+        <div id="registered-subjects">
+          <p>아직 등록한 기록이 없습니다.</p>
+        </div>
+      </div>
+
+
+      <!-- 기존 JavaScript와의 호환성을 위한 입력 데이터 -->
+      <textarea id="student-record" hidden></textarea>
+
+      <div class="notice">
+        <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/>
+        </svg>
+        <p>이름, 학교명, 교사명은 지우고 입력해 주세요. 결과는 교육적 참고 지표이며 합격 예측이 아닙니다.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="analyze-button" class="btn btn-primary">AI 분석 시작하기</button>
+      </div>
     </section>
-    <section id="decision" class="decision-grid"><div class="panel"><div class="eyebrow">03 — AUTONOMOUS RESPONSE</div><h2>대응 의사결정 로그</h2><p>로컬 ML 정책은 사고 정답 목록 대신 관측 센서값을 사용합니다. 매분 자원 비용을 지불하며 행동합니다.</p><div class="decision-summary" id="decisionSummary">시뮬레이션을 실행하면 판단 과정이 표시됩니다.</div><div id="actionLog" class="action-log"><div class="empty">아직 의사결정 기록이 없습니다.</div></div></div><div class="panel"><div class="eyebrow">SENSOR INTELLIGENCE</div><h2>센서 이상 진단</h2><p>일부 센서는 고착·누락·이상치가 발생합니다. Random Forest는 합성 데이터로 학습합니다.</p><div id="sensorSummary" class="sensor-summary">관측 대기</div><div id="diagnosis" class="diagnosis"><div class="empty">시뮬레이션 후 표시됩니다.</div></div><div class="fine" id="mlScore"></div></div></section>
-    <section id="benchmark" class="panel"><div class="section-head"><div><div class="eyebrow">04 — MODEL EVALUATION</div><h2>대응 정책별 결과는 어떻게 달라질까?</h2><p>같은 사고와 센서 고장 조건에서 로컬 ML·고정 규칙·무대응을 비교합니다. 결과가 불리해도 그대로 표시합니다.</p></div><button class="btn btn-secondary" id="benchmarkBtn" disabled>▦ 여러 시나리오 벤치마크</button></div><div class="benchmark-grid"><div><div class="chart-title">정책별 시간에 따른 위험도 <small>낮을수록 좋음</small></div><svg id="riskChart" class="chart" viewBox="0 0 640 245" role="img" aria-label="로컬 ML, 규칙 기반, 무대응 위험도 비교"></svg><div class="chart-legend"><span><i class="line ai"></i>로컬 ML</span><span><i class="line rule"></i>규칙 기반</span><span><i class="line none"></i>무대응</span></div></div><div id="comparison" class="comparison"><div class="empty">시뮬레이션 결과를 기다리는 중입니다.</div></div></div><div id="benchmarkResults" class="benchmark-results hidden"></div></section>
-    <section class="panel report-panel"><div><div class="eyebrow">RESEARCH REPORT</div><h2>시뮬레이션 요약 보고서</h2><p>외부 AI 서비스 없이 서버에서 한국어 요약을 생성합니다.</p></div><button id="reportBtn" class="btn btn-secondary" disabled>✦ 보고서 생성</button><div id="report" class="report">먼저 시나리오를 생성하고 시뮬레이션을 시작하세요.</div></section>
-    <footer>합성 센서 데이터 · 단순화된 사고 전파 · 관측 기반 ML 분류 + 제한적 탐색 알고리즘. 실제 해양 시설의 물리·안전 성능을 보증하지 않습니다. 강화학습 구현 아님.</footer>
+
+
+    <!-- 두 번째 화면 -->
+    <section id="analysis-page" hidden>
+      <h1>AI 역량 분석 리포트</h1>
+      <p>나의 강점과 학년별 성장 과정을 확인합니다.</p>
+
+      <div id="analysis-results"></div>
+
+      <!-- 저장 배너 / 저장됨 / 예시·저장 기록 안내 -->
+      <div id="result-extra"></div>
+
+      <div class="actions">
+        <button type="button" class="back-button btn btn-secondary-dark" id="result-back-button" data-go-page="1">
+          ← 이전 단계로 돌아가기
+        </button>
+        <button type="button" id="go-to-plan" class="btn btn-primary">나의 진로 설계하기</button>
+      </div>
+    </section>
+
+
+    <!-- 세 번째 화면 -->
+    <section id="plan-page" hidden>
+      <h1 class="page-title">나만의 <span class="accent">진로 로드맵</span></h1>
+      <p class="page-desc">희망 학과에 맞는 선택과목과 탐구활동을 추천합니다.</p>
+
+      <div class="result-card">
+        <h2 class="card-heading">희망 학과 선택</h2>
+        <p class="muted">AI가 추천한 학과 중 하나를 선택하거나 직접 입력하세요.</p>
+
+        <div id="major-selection"></div>
+
+        <label for="custom-major" class="hint">다른 학과 직접 입력</label>
+        <input
+          type="text"
+          id="custom-major"
+          placeholder="예: 인공지능학과, 컴퓨터공학과"
+        >
+
+        <div class="actions">
+          <button type="button" id="roadmap-button" class="btn btn-primary">
+            AI 맞춤 로드맵 생성하기
+          </button>
+        </div>
+      </div>
+
+      <div id="plan-results"></div>
+
+      <div class="actions actions-start">
+        <button type="button" class="btn btn-secondary-dark" data-go-page="2">
+          이전 단계로 돌아가기
+        </button>
+      </div>
+    </section>
+
+    <!-- 내 기록 화면 -->
+    <section id="records-page" hidden>
+      <div class="records-head">
+        <div>
+          <h1 class="page-title">내 <span class="accent">분석 기록</span></h1>
+          <p class="page-desc">저장한 결과를 다시 보고, 변화를 비교해 보세요.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-go-page="1">새 분석 시작하기</button>
+      </div>
+
+      <p id="records-status" class="records-status" role="status" aria-live="polite"></p>
+      <div id="records-list" class="records-list"></div>
+
+      <div id="records-empty" class="records-empty" hidden>
+        <p class="records-empty-title">아직 저장한 기록이 없어요.</p>
+        <p class="muted">로그인한 상태에서 분석하면 결과가 여기에 저장돼요.</p>
+        <button type="button" class="btn btn-primary" data-go-page="1">분석 시작하기</button>
+      </div>
+
+      <div class="records-foot">
+        <p>저장된 기록은 아이디에만 연결돼요. 삭제하면 복구할 수 없어요.</p>
+        <button type="button" class="link-button" id="delete-all-records">모든 기록 삭제</button>
+      </div>
+    </section>
+
   </main>
-</div><script type="module" src="/src/app.js"></script>
-</body></html>
+
+  <!-- 로그인 모달 -->
+  <dialog id="login-dialog" class="modal" aria-labelledby="login-title" aria-describedby="login-desc">
+    <form id="login-form" class="modal-card" novalidate>
+      <button type="button" class="modal-close" data-close-dialog aria-label="닫기">×</button>
+      <h2 id="login-title">로그인</h2>
+      <p id="login-desc" class="modal-desc">저장한 분석 결과를 나중에도 다시 볼 수 있어요.</p>
+
+      <label for="login-username" class="modal-label">아이디</label>
+      <input type="text" id="login-username" name="username" autocomplete="username"
+             placeholder="영문, 숫자 4~16자 (실명은 쓰지 마세요)" maxlength="16" required
+             aria-describedby="login-error">
+
+      <label for="login-password" class="modal-label">비밀번호</label>
+      <input type="password" id="login-password" name="password" autocomplete="current-password"
+             placeholder="6자 이상" maxlength="64" required aria-describedby="login-error">
+
+      <p id="login-error" class="field-error" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/>
+        </svg>
+        <span id="login-error-text"></span>
+      </p>
+
+      <div class="notice">
+        <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/>
+        </svg>
+        <p>처음 쓰는 아이디라면 이 아이디와 비밀번호로 새 계정이 만들어져요. 비밀번호를 잊으면 복구할 수 없어요.</p>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit">로그인 / 시작하기</button>
+      <button type="button" class="link-button modal-link" id="login-skip">로그인 없이 분석만 해보기</button>
+    </form>
+  </dialog>
+
+  <!-- 비회원 안내 모달 -->
+  <dialog id="guest-dialog" class="modal" aria-labelledby="guest-title" aria-describedby="guest-desc">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-dialog aria-label="닫기">×</button>
+      <h2 id="guest-title">비회원으로 시작할까요?</h2>
+      <p id="guest-desc" class="modal-desc">분석은 로그인 없이도 똑같이 할 수 있어요.</p>
+
+      <div class="notice">
+        <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/>
+        </svg>
+        <p><strong>비회원 분석 결과는 저장되지 않아요.</strong> 결과 화면을 닫거나 새로고침하면 다시 볼 수 없어요.</p>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="guest-continue" autofocus>비회원으로 계속하기</button>
+      <button type="button" class="btn btn-secondary btn-block" id="guest-login">로그인하고 저장하기</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>결과는 교육적 참고 지표이며 대학 합격 확률이나 공식 입학사정 결과가 아닙니다.</p>
+      <p>SEEDU:ON · Your Potential, Your Path.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
